@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <title>TOEIC 单字闪卡</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="title">
+          <div class="badge">离线可用</div>
+          <div>
+            <h1 class="h1">TOEIC 单字闪卡</h1>
+            <div class="sub">9782 个单字，支持搜索、随机、已掌握过滤</div>
+          </div>
+        </div>
+        <div class="topActions">
+          <button id="btnShuffle" class="btn small" type="button">随机</button>
+          <button id="btnOnlyUnknown" class="btn small" type="button">只看未掌握</button>
+          <button id="btnReset" class="btn small danger" type="button">重置进度</button>
+        </div>
+      </header>
+
+      <div class="card">
+        <div class="tabs">
+          <div class="tab active" data-tab="flash">闪卡</div>
+          <div class="tab" data-tab="quiz">拼写测验</div>
+        </div>
+
+        <div class="panel" id="panelTop">
+          <div class="row" style="justify-content: space-between">
+            <div class="stat">
+              <span>进度：</span><b id="statPos">-</b>
+              <span style="margin-left: 10px">已掌握：</span><b id="statKnown">-</b>
+            </div>
+            <div class="stat">
+              <span>快捷键：</span>
+              <span class="kbd">←</span>/<span class="kbd">→</span>
+              <span class="kbd">空格</span>
+            </div>
+          </div>
+
+          <div class="searchRow">
+            <input id="search" class="input" type="search" placeholder="搜索：输入英文或中文关键字" />
+            <button id="btnClearSearch" class="btn" type="button">清除</button>
+          </div>
+
+          <div id="installHint" class="installHint">
+            可安装成手机 App：浏览器菜单里选择「添加到主屏幕」。
+          </div>
+        </div>
+
+        <div id="viewFlash" class="flash">
+          <div>
+            <div class="word" id="word">载入中…</div>
+            <div class="gloss" id="gloss"></div>
+            <div class="detail" id="detail"></div>
+          </div>
+
+          <div>
+            <div class="flashActions">
+              <button id="btnPrev" class="btn" type="button">上一個</button>
+              <button id="btnFlip" class="btn primary" type="button">顯示/隱藏詳解</button>
+              <button id="btnNext" class="btn" type="button">下一個</button>
+              <button id="btnKnown" class="btn" type="button">标记已掌握</button>
+            </div>
+            <div class="footerNote">
+              小提示：点单字卡片也能切换详解；离线首次打开需等加载完成后再刷新一次即可完全缓存。
+            </div>
+          </div>
+        </div>
+
+        <div id="viewQuiz" class="quizBox" style="display: none">
+          <div class="quizPrompt">看释义，拼出英文单字：</div>
+          <div class="quizWord" id="quizGloss">载入中…</div>
+          <input id="quizInput" class="input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="输入单字后按 Enter" />
+          <div class="row" style="margin-top: 10px">
+            <button id="btnQuizCheck" class="btn primary" type="button">检查</button>
+            <button id="btnQuizSkip" class="btn" type="button">跳过</button>
+            <button id="btnQuizShow" class="btn" type="button">显示答案</button>
+          </div>
+          <div id="quizFeedback" class="feedback"></div>
+          <div class="footerNote">
+            测验会自动记录答对次数（存手机本地）；你也可以用「只看未掌握」聚焦薄弱项。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
+

@@ -1,0 +1,22 @@
+{
+  "name": "TOEIC 单字闪卡",
+  "short_name": "TOEIC单字",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#2563eb",
+  "description": "用闪卡与拼写测验背多益单字（离线可用）",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

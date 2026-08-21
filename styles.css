@@ -1,0 +1,258 @@
+:root{
+  --bg:#0b1220;
+  --panel:#0f1a33;
+  --text:#e6eefc;
+  --muted:#a9b7d6;
+  --primary:#2563eb;
+  --danger:#ef4444;
+  --ok:#22c55e;
+  --border:rgba(255,255,255,.10);
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius:16px;
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(1200px 700px at 15% 10%, rgba(37,99,235,.35), transparent 55%),
+              radial-gradient(1200px 700px at 85% 90%, rgba(34,197,94,.18), transparent 55%),
+              var(--bg);
+  color:var(--text);
+}
+
+a{color:inherit}
+
+.app{
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 14px 26px;
+}
+
+header{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+}
+
+.title{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.badge{
+  font-weight:800;
+  letter-spacing:.5px;
+  background: rgba(37,99,235,.18);
+  border:1px solid rgba(37,99,235,.35);
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+}
+.h1{
+  font-size:18px;
+  margin:0;
+  font-weight:800;
+}
+.sub{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.topActions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+.btn{
+  appearance:none;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.05);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+}
+.btn:active{transform: translateY(1px)}
+.btn.primary{
+  background: rgba(37,99,235,.20);
+  border-color: rgba(37,99,235,.42);
+}
+.btn.danger{
+  background: rgba(239,68,68,.14);
+  border-color: rgba(239,68,68,.30);
+}
+.btn.small{padding:8px 10px; font-size:13px; border-radius:10px}
+.btn:disabled{opacity:.55; cursor:not-allowed}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  padding: 10px;
+  border-bottom:1px solid var(--border);
+  background: rgba(255,255,255,.03);
+}
+.tab{
+  flex:1;
+  text-align:center;
+  padding:10px 8px;
+  border-radius: 12px;
+  border:1px solid transparent;
+  font-weight:800;
+  font-size:14px;
+  color: var(--muted);
+  cursor:pointer;
+}
+.tab.active{
+  color: var(--text);
+  border-color: rgba(37,99,235,.35);
+  background: rgba(37,99,235,.18);
+}
+
+.panel{
+  padding: 14px;
+}
+
+.row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.stat{
+  font-size:13px;
+  color:var(--muted);
+}
+.stat b{color:var(--text)}
+
+.flash{
+  padding: 18px 16px;
+  min-height: 260px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.word{
+  font-size: 42px;
+  line-height:1.05;
+  margin: 10px 0 6px;
+  font-weight: 900;
+  letter-spacing: .2px;
+}
+.gloss{
+  font-size: 16px;
+  color: var(--muted);
+  white-space: pre-wrap;
+  margin: 6px 0 0;
+}
+.detail{
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255,255,255,.14);
+  white-space: pre-wrap;
+  color: #cfe0ff;
+  font-size: 14px;
+  display:none;
+}
+.detail.show{display:block}
+
+.flashActions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top: 14px;
+}
+
+.input{
+  width:100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border:1px solid var(--border);
+  background: rgba(0,0,0,.18);
+  color: var(--text);
+  font-size: 16px;
+  outline:none;
+}
+
+.quizBox{
+  padding: 16px;
+}
+.quizPrompt{
+  font-size: 14px;
+  color: var(--muted);
+}
+.quizWord{
+  font-size: 36px;
+  font-weight: 900;
+  margin: 10px 0;
+}
+.feedback{
+  margin-top:10px;
+  font-size:14px;
+}
+.feedback.ok{color: var(--ok)}
+.feedback.bad{color: #ffb4b4}
+.kbd{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12px;
+  padding: 2px 6px;
+  border:1px solid rgba(255,255,255,.18);
+  border-bottom-width:2px;
+  border-radius:8px;
+  color: #dbe7ff;
+}
+
+.footerNote{
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.installHint{
+  display:none;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(34,197,94,.28);
+  background: rgba(34,197,94,.10);
+  color: #d7ffe6;
+  font-size: 13px;
+}
+.installHint.show{display:block}
+
+.searchRow{
+  margin-top: 12px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.searchRow .input{flex:1}
+
+@media (max-width: 420px){
+  .word{font-size:36px}
+  .quizWord{font-size:32px}
+  .btn{flex:1}
+  .topActions .btn{flex:auto}
+}
+
